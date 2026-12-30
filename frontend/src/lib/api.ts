@@ -1,4 +1,9 @@
 import {
+  AdminShowTime,
+  AdminStats,
+  AdminTicket,
+  AdminUser,
+  CinemaHall,
   Genre,
   Movie,
   ShowTimeSeatsResponse,
@@ -83,6 +88,10 @@ async function request<T>(
     }
   }
 
+  if (res.status === 204) {
+    return {} as T;
+  }
+
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     const message =
@@ -96,7 +105,6 @@ async function request<T>(
 }
 
 export const api = {
-  // Auth
   login: (username: string, password: string) =>
     request<{ user: User; access: string; refresh: string }>("/auth/login/", {
       method: "POST",
@@ -119,7 +127,6 @@ export const api = {
     ),
   me: () => request<User>("/auth/me/"),
 
-  // Cinema
   getGenres: () => request<Genre[]>("/genres/"),
   getMovies: (params?: { genre?: string; search?: string }) => {
     const query = new URLSearchParams();
@@ -142,4 +149,42 @@ export const api = {
     request<{ message: string }>(`/tickets/${ticketId}/cancel/`, {
       method: "POST",
     }),
+
+  admin: {
+    getStats: () => request<AdminStats>("/admin/stats/"),
+    getGenres: () => request<Genre[]>("/admin/genres/"),
+    createGenre: (payload: { title: string; slug?: string }) =>
+      request<Genre>("/admin/genres/", { method: "POST", body: JSON.stringify(payload) }),
+    deleteGenre: (id: number) =>
+      request<void>(`/admin/genres/${id}/`, { method: "DELETE" }),
+
+    getMovies: () => request<Movie[]>("/admin/movies/"),
+    createMovie: (payload: Record<string, unknown>) =>
+      request<Movie>("/admin/movies/", { method: "POST", body: JSON.stringify(payload) }),
+    updateMovie: (id: number, payload: Record<string, unknown>) =>
+      request<Movie>(`/admin/movies/${id}/`, { method: "PATCH", body: JSON.stringify(payload) }),
+    deleteMovie: (id: number) =>
+      request<void>(`/admin/movies/${id}/`, { method: "DELETE" }),
+
+    getHalls: () => request<CinemaHall[]>("/admin/halls/"),
+    createHall: (payload: { name: string; rows: number; seats_per_row: number }) =>
+      request<CinemaHall>("/admin/halls/", { method: "POST", body: JSON.stringify(payload) }),
+    deleteHall: (id: number) =>
+      request<void>(`/admin/halls/${id}/`, { method: "DELETE" }),
+
+    getShowtimes: () => request<AdminShowTime[]>("/admin/showtimes/"),
+    createShowtime: (payload: { movie: number; hall: number; start_time: string; price: number }) =>
+      request<AdminShowTime>("/admin/showtimes/", { method: "POST", body: JSON.stringify(payload) }),
+    deleteShowtime: (id: number) =>
+      request<void>(`/admin/showtimes/${id}/`, { method: "DELETE" }),
+
+    getTickets: (status?: string) =>
+      request<AdminTicket[]>(`/admin/tickets/${status ? `?status=${status}` : ""}`),
+    cancelTicket: (id: number) =>
+      request<{ message: string }>(`/admin/tickets/${id}/cancel/`, { method: "POST" }),
+
+    getUsers: () => request<AdminUser[]>("/admin/users/"),
+    updateUser: (id: number, payload: { is_staff?: boolean; is_active?: boolean }) =>
+      request<AdminUser>(`/admin/users/${id}/`, { method: "PATCH", body: JSON.stringify(payload) }),
+  },
 };

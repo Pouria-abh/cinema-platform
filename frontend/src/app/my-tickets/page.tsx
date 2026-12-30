@@ -5,7 +5,7 @@ import Link from "next/link";
 import { api } from "@/lib/api";
 import { Ticket } from "@/types/cinema";
 import { useAuth } from "@/context/AuthContext";
-import { Ticket as TicketIcon, Calendar, Clock, MapPin, XCircle } from "lucide-react";
+import { Calendar, Clock, MapPin, XCircle } from "lucide-react";
 
 export default function MyTicketsPage() {
   const { user, loading: authLoading } = useAuth();
@@ -34,22 +34,20 @@ export default function MyTicketsPage() {
     try {
       await api.cancelTicket(id);
       loadTickets();
-    } catch {
-      // handled silently
-    }
+    } catch {}
   };
 
   if (authLoading || loading) {
-    return <div className="h-64 animate-pulse rounded-3xl bg-zinc-900" />;
+    return <div className="h-64 animate-pulse rounded-3xl bg-surface2" />;
   }
 
   if (!user) {
     return (
-      <div className="rounded-3xl border border-zinc-800 bg-zinc-900/50 p-12 text-center">
-        <p className="text-zinc-300">برای مشاهده بلیط‌های خود ابتدا وارد حساب کاربری شوید.</p>
+      <div className="rounded-3xl border border-line bg-surface p-12 text-center">
+        <p className="text-ink2">برای مشاهده بلیط‌های خود ابتدا وارد حساب کاربری شوید.</p>
         <Link
           href="/login"
-          className="mt-4 inline-block rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 inline-block rounded-xl bg-accent px-6 py-2.5 text-sm font-semibold text-accent-fg"
         >
           ورود به حساب
         </Link>
@@ -59,10 +57,10 @@ export default function MyTicketsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-white">بلیط‌های من</h1>
+      <h1 className="text-2xl font-bold text-ink">بلیط‌های من</h1>
 
       {tickets.length === 0 ? (
-        <div className="rounded-3xl border border-zinc-800 bg-zinc-900/40 p-12 text-center text-zinc-400">
+        <div className="rounded-3xl border border-line bg-surface p-12 text-center text-muted">
           هنوز بلیطی رزرو نکرده‌اید.
         </div>
       ) : (
@@ -70,21 +68,21 @@ export default function MyTicketsPage() {
           {tickets.map((t) => (
             <div
               key={t.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-5"
+              className="flex flex-col justify-between gap-4 rounded-2xl border border-line bg-surface p-5"
             >
               <div className="flex items-start justify-between">
                 <div>
                   <Link
                     href={`/movies/${encodeURIComponent(t.movie_slug)}`}
-                    className="text-lg font-bold text-white hover:text-rose-400"
+                    className="text-lg font-bold text-ink hover:text-accent-text"
                   >
                     {t.movie_title}
                   </Link>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-zinc-400">
-                    <MapPin className="h-3.5 w-3.5 text-rose-400" />
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-ink2">
+                    <MapPin className="h-3.5 w-3.5 text-accent-text" />
                     {t.hall_name} — صندلی {t.seat_label} {t.is_vip ? "(VIP)" : ""}
                   </p>
-                  <p className="mt-1 font-mono text-[11px] text-zinc-500">
+                  <p className="mt-1 font-mono text-[11px] text-muted">
                     کد رهگیری: {t.booking_code.slice(0, 8).toUpperCase()}
                   </p>
                 </div>
@@ -92,15 +90,15 @@ export default function MyTicketsPage() {
                 <span
                   className={`rounded-lg px-2.5 py-1 text-xs font-semibold ${
                     t.status === "confirmed"
-                      ? "bg-emerald-500/15 text-emerald-400"
-                      : "bg-zinc-800 text-zinc-500"
+                      ? "bg-emerald-500/15 text-emerald-500"
+                      : "bg-surface2 text-muted"
                   }`}
                 >
                   {t.status_display}
                 </span>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-800 pt-3 text-xs text-zinc-400">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted">
                 <div className="flex items-center gap-3">
                   <span className="flex items-center gap-1">
                     <Calendar className="h-3.5 w-3.5" />
@@ -113,13 +111,13 @@ export default function MyTicketsPage() {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <span className="font-semibold text-amber-400">
+                  <span className="font-semibold text-amber-500">
                     {t.final_price.toLocaleString("fa-IR")} تومان
                   </span>
                   {t.status === "confirmed" && (
                     <button
                       onClick={() => handleCancel(t.id)}
-                      className="flex items-center gap-1 rounded-lg border border-rose-500/30 px-2.5 py-1 text-rose-400 transition hover:bg-rose-500/10"
+                      className="flex items-center gap-1 rounded-lg border border-rose-500/40 px-2.5 py-1 text-rose-500 transition hover:bg-rose-500/10"
                     >
                       <XCircle className="h-3.5 w-3.5" />
                       لغو

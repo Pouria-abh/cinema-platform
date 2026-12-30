@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import { AuthProvider } from "@/context/AuthContext";
+import { ThemeProvider } from "@/context/ThemeContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -18,15 +19,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.variable}>
-      <body className="min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased">
-        <AuthProvider>
-          <Navbar />
-          <main className="mx-auto min-h-[75vh] max-w-7xl px-4 py-8 sm:px-6">
-            {children}
-          </main>
-          <Footer />
-        </AuthProvider>
+    <html lang="fa" dir="rtl" data-theme="ocean" data-mode="dark" className={vazirmatn.variable}>
+      <body className="min-h-screen bg-app font-sans text-ink antialiased">
+        <ThemeProvider>
+          <AuthProvider>
+            <Navbar />
+            <main className="mx-auto min-h-[75vh] max-w-7xl px-4 py-8 sm:px-6">
+              {children}
+            </main>
+            <Footer />
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

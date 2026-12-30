@@ -36,17 +36,17 @@ export default function MoviesPage() {
     <div className="space-y-8">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-white">فیلم‌ها و اکران‌ها</h1>
-          <p className="mt-1 text-sm text-zinc-400">فیلتر بر اساس ژانر یا جستجو در عنوان فیلم‌ها</p>
+          <h1 className="text-3xl font-bold text-ink">فیلم‌ها و اکران‌ها</h1>
+          <p className="mt-1 text-sm text-muted">فیلتر بر اساس ژانر یا جستجو در عنوان فیلم‌ها</p>
         </div>
         <div className="relative w-full md:w-80">
-          <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-muted" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="جستجوی نام فیلم..."
-            className="w-full rounded-xl border border-zinc-800 bg-zinc-900 py-2.5 pr-10 pl-4 text-sm text-white placeholder-zinc-500 outline-none focus:border-rose-500"
+            className="w-full rounded-xl border border-line bg-inputbg py-2.5 pr-10 pl-4 text-sm text-ink placeholder-muted outline-none focus:border-accent"
           />
         </div>
       </div>
@@ -54,10 +54,10 @@ export default function MoviesPage() {
       <div className="flex flex-wrap gap-2">
         <button
           onClick={() => setSelectedGenre("")}
-          className={`rounded-xl px-4 py-2 text-xs font-medium transition ${
+          className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
             selectedGenre === ""
-              ? "bg-rose-600 text-white shadow-lg shadow-rose-600/20"
-              : "border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700"
+              ? "bg-accent text-accent-fg shadow-md"
+              : "border border-line bg-surface text-ink2 hover:border-accent"
           }`}
         >
           همه ژانرها
@@ -66,10 +66,10 @@ export default function MoviesPage() {
           <button
             key={g.id}
             onClick={() => setSelectedGenre(g.slug)}
-            className={`rounded-xl px-4 py-2 text-xs font-medium transition ${
+            className={`rounded-xl px-4 py-2 text-xs font-semibold transition ${
               selectedGenre === g.slug
-                ? "bg-rose-600 text-white shadow-lg shadow-rose-600/20"
-                : "border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-700"
+                ? "bg-accent text-accent-fg shadow-md"
+                : "border border-line bg-surface text-ink2 hover:border-accent"
             }`}
           >
             {g.title}
@@ -80,11 +80,11 @@ export default function MoviesPage() {
       {loading ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
           {[1, 2, 3, 4].map((n) => (
-            <div key={n} className="h-96 animate-pulse rounded-2xl bg-zinc-900" />
+            <div key={n} className="h-96 animate-pulse rounded-2xl bg-surface2" />
           ))}
         </div>
       ) : movies.length === 0 ? (
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/40 p-12 text-center text-zinc-400">
+        <div className="rounded-2xl border border-line bg-surface p-12 text-center text-muted">
           فیلمی با این مشخصات یافت نشد.
         </div>
       ) : (

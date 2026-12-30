@@ -1,6 +1,6 @@
 {
   "name": "cinema-platform-frontend",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "lucide-react": "^0.460.0",
-    "next": "^15.5.31",
+    "next": "^15.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
